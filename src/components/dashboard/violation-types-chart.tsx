@@ -1,10 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip } from 'recharts';
+import { Pie, PieChart, Cell, Tooltip } from 'recharts';
 import { violations, violationCategories } from '@/lib/data';
 import { CardDescription } from '../ui/card';
-import { ChartConfig, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartConfig, ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 const getViolationTypeDistribution = () => {
     const categoryCounts = violations.reduce((acc, violation) => {
@@ -40,7 +40,7 @@ export function ViolationTypesChart() {
     return (
         <>
         <CardDescription>Distribution of violations by category.</CardDescription>
-        <ResponsiveContainer width="100%" height={250}>
+        <ChartContainer config={chartConfig} className="w-full h-[250px]">
             <PieChart>
                 <Tooltip
                   cursor={{ fill: 'hsl(var(--muted))' }}
@@ -88,7 +88,7 @@ export function ViolationTypesChart() {
                     ))}
                 </Pie>
             </PieChart>
-        </ResponsiveContainer>
+        </ChartContainer>
         </>
     );
 }

@@ -1,9 +1,9 @@
 'use client';
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { Bar, BarChart, XAxis, YAxis, Tooltip } from 'recharts';
 import { violations } from '@/lib/data';
 import { CardDescription } from '../ui/card';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 
 const getMonthlyViolations = () => {
   const monthlyData: { [key: string]: number } = {};
@@ -36,6 +36,13 @@ const getMonthlyViolations = () => {
     .slice(-6); // Get last 6 months
 };
 
+const chartConfig = {
+  total: {
+    label: "Violations",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
+
 
 export function OverviewChart() {
   const data = getMonthlyViolations();
@@ -43,7 +50,7 @@ export function OverviewChart() {
   return (
     <>
     <CardDescription>Violations recorded over the last 6 months.</CardDescription>
-    <ResponsiveContainer width="100%" height={300}>
+    <ChartContainer config={chartConfig} className="w-full h-[300px]">
       <BarChart data={data}>
         <XAxis
           dataKey="name"
@@ -63,9 +70,9 @@ export function OverviewChart() {
             cursor={{ fill: 'hsl(var(--muted))' }}
             content={<ChartTooltipContent />}
           />
-        <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="total" fill="var(--color-total)" radius={[4, 4, 0, 0]} />
       </BarChart>
-    </ResponsiveContainer>
+    </ChartContainer>
     </>
   );
 }
