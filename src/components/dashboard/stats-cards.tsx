@@ -1,6 +1,6 @@
 import { getViolations, getStudents } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { TrendingUp, ShieldAlert, UserCheck } from 'lucide-react';
+import { TrendingUp, ShieldAlert, Users } from 'lucide-react';
 
 export async function StatsCards() {
   const allViolations = await getViolations();
@@ -32,7 +32,7 @@ export async function StatsCards() {
           <CardTitle className="text-sm font-medium">
             Disciplinary Action
           </CardTitle>
-          <ShieldAlert className="h-4 w-4 text-muted-foreground text-destructive" />
+          <ShieldAlert className="h-4 w-4 text-destructive" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{disciplinaryActionCount}</div>
@@ -42,7 +42,7 @@ export async function StatsCards() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Total Students</CardTitle>
-          <UserCheck className="h-4 w-4 text-muted-foreground" />
+          <Users className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{allStudents.length}</div>

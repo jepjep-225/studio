@@ -30,7 +30,7 @@ export default function RootLayout({
           <Sidebar>
             <SidebarHeader className="p-4">
               <Link href="/" className="flex items-center gap-2">
-                <AppLogo className="w-8 h-8 text-primary" />
+                <AppLogo className="w-8 h-8" />
                 <span className="text-lg font-semibold font-headline">Sentinel Track</span>
               </Link>
             </SidebarHeader>

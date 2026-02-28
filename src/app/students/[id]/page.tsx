@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDistanceToNow } from "date-fns";
+import { History, Tag, FileText, CalendarDays, Shield } from "lucide-react";
 
 export default async function StudentDetailPage({ params }: { params: { id: string } }) {
   const student = await getStudentById(params.id);
@@ -42,7 +43,7 @@ export default async function StudentDetailPage({ params }: { params: { id: stri
 
       <Card>
         <CardHeader>
-          <CardTitle>Violation History</CardTitle>
+          <CardTitle className="flex items-center gap-2"><History className="w-6 h-6" />Violation History</CardTitle>
           <CardDescription>
             This student has {violationCount} recorded {violationCount === 1 ? 'violation' : 'violations'}.
           </CardDescription>
@@ -51,10 +52,10 @@ export default async function StudentDetailPage({ params }: { params: { id: stri
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Category</TableHead>
-                <TableHead>Notes</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Reporting Officer</TableHead>
+                <TableHead><div className="flex items-center gap-2"><Tag className="w-4 h-4" />Category</div></TableHead>
+                <TableHead><div className="flex items-center gap-2"><FileText className="w-4 h-4" />Notes</div></TableHead>
+                <TableHead><div className="flex items-center gap-2"><CalendarDays className="w-4 h-4" />Date</div></TableHead>
+                <TableHead><div className="flex items-center gap-2"><Shield className="w-4 h-4" />Reporting Officer</div></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

@@ -29,7 +29,7 @@ import { getAISuggestions, submitViolation } from '@/lib/actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, User, ClipboardPenLine, Tag } from 'lucide-react';
 import { Badge } from '../ui/badge';
 
 type ViolationFormData = z.infer<typeof violationSchema>;
@@ -112,7 +112,10 @@ export function ViolationForm({ students, categories }: ViolationFormProps) {
               name="studentId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Student</FormLabel>
+                  <FormLabel className="flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    Student
+                  </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
@@ -137,7 +140,10 @@ export function ViolationForm({ students, categories }: ViolationFormProps) {
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Officer Notes</FormLabel>
+                  <FormLabel className="flex items-center gap-2">
+                    <ClipboardPenLine className="h-4 w-4" />
+                    Officer Notes
+                  </FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Describe the incident in detail..."
@@ -184,7 +190,10 @@ export function ViolationForm({ students, categories }: ViolationFormProps) {
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Violation Category</FormLabel>
+                  <FormLabel className="flex items-center gap-2">
+                    <Tag className="h-4 w-4" />
+                    Violation Category
+                  </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>

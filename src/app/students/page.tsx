@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default async function StudentsPage() {
@@ -50,8 +50,9 @@ export default async function StudentsPage() {
                         <p className="text-sm text-muted-foreground">{student.class}</p>
                       </div>
                     </Link>
-                    <div className="mt-2 text-sm text-muted-foreground">
-                        {violationCount} {violationCount === 1 ? 'violation' : 'violations'}
+                    <div className="mt-2 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
+                        <ShieldAlert className="h-4 w-4" />
+                        <span>{violationCount} {violationCount === 1 ? 'violation' : 'violations'}</span>
                     </div>
                      {status === 'warning' && <Badge variant="secondary" className="mt-2">Warning</Badge>}
                      {status === 'action' && <Badge variant="destructive" className="mt-2">Action Required</Badge>}
